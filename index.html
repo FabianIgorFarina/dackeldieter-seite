@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Expeditionstagebuch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 2 28h28z' fill='%23b5482f'/%3E%3Cpath d='M16 14 9 28h14z' fill='%23f3ead7'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Hand;src:url(fonts/Caveat.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Titel;src:url(fonts/Fraunces.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tippe;src:url(fonts/Special-Elite.woff2) format("woff2");font-display:swap}
+:root{--papier:#f3ead7;--tinte:#2f2a22;--rot:#b5482f;--wald:#3f5b45;--linie:#c9b894}
+*{box-sizing:border-box;margin:0}
+body{background:var(--papier) url(img/hoehenlinien.svg);color:var(--tinte);font:18px/1.6 Titel,Georgia,serif;padding:24px 18px 48px;overflow-x:hidden}
+main{max-width:640px;margin:0 auto}
+section{margin:56px 0}
+h1{font:500 clamp(2.4rem,11vw,4rem)/1.05 Titel,serif}
+h1 span{color:var(--rot);font-family:Hand,cursive;font-size:1.35em}
+h2{font:500 1.8rem Titel,serif;border-bottom:2px dashed var(--linie);padding-bottom:6px;margin-bottom:20px}
+.schreibmaschine,.notiz,.stand,table,button,input,footer{font-family:Tippe,"Courier New",monospace}
+.kopf{position:relative;padding-bottom:28px}
+.stempel{position:absolute;right:0;bottom:-18px;width:112px;height:112px;border:4px double var(--rot);border-radius:50%;color:var(--rot);display:grid;place-content:center;text-align:center;font:15px/1.25 Tippe,monospace;text-transform:uppercase;transform:rotate(-14deg);opacity:.85;animation:stempeln .5s .6s both}
+@keyframes stempeln{from{opacity:0;transform:rotate(-14deg) scale(2.4)}}
+.polaroid{background:#fffdf8;padding:10px 10px 6px;box-shadow:0 6px 18px #0003;position:relative;transition:transform .3s}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);background:#d9c48fb0}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroid figcaption{font:600 1.5rem/1.3 Hand,cursive;text-align:center;padding-top:4px}
+.gross{margin:32px 4px}
+.r1{transform:rotate(-2deg)}.r2{transform:rotate(1.8deg)}.r3{transform:rotate(-1deg)}
+.polaroid:hover,.polaroid:active{transform:rotate(0) scale(1.03);z-index:2}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 26px}
+.brief{background:#fbf6e9 repeating-linear-gradient(transparent 0 33px,#9db4c455 33px 34px);padding:20px 24px;font:600 1.6rem/34px Hand,cursive;box-shadow:0 4px 14px #0002}
+.brief p+p{margin-top:34px}
+.brief .gruss{text-align:right;font-size:2rem}
+mark{background:linear-gradient(transparent 55%,#f2c94c88 55%);color:inherit}
+.stand b{font-size:2rem;color:var(--rot)}
+.karte{margin-top:12px;border:2px solid var(--linie);background:#ece5cc;box-shadow:inset 0 0 40px #8a744833}
+.karte svg{display:block;width:100%;height:auto;font-family:Tippe,monospace}
+.logbuch{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:left}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+tr.leer td{opacity:.45}
+.notiz{font-size:.85rem;text-align:center}
+footer{font-size:.7rem;opacity:.7;margin-top:64px}
+a{color:inherit}
+#tor{max-width:400px;margin:12vh auto;background:#fffdf8;padding:32px 24px;text-align:center;box-shadow:0 8px 30px #0003;transform:rotate(-1deg)}
+#tor svg{width:90px}
+#tor label{display:block;font:600 2rem/1.2 Hand,cursive;margin:14px 0}
+#tor input{width:100%;font-size:1.05rem;padding:12px;border:2px solid var(--linie);background:var(--papier);text-align:center}
+#tor button{margin-top:12px;width:100%;padding:12px;font-size:1rem;background:var(--wald);color:#fff;border:0;cursor:pointer}
+#meldung{min-height:1.6em;color:var(--rot);font:600 1.3rem Hand,cursive;margin-top:8px}
+.wackel{animation:wackel .4s}
+@keyframes wackel{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<form id="tor">
+  <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 5 8 65h84z" fill="#b5482f"/><path d="M50 28 32 65h36z" fill="#2f2a22"/><path d="M2 66h96" stroke="#3f5b45" stroke-width="4"/></svg>
+  <label for="wort">Wo wohnen deine Eltern?</label>
+  <input id="wort" autocomplete="off" autocapitalize="off" placeholder="Straße und Hausnummer" required>
+  <button>Tagebuch öffnen</button>
+  <p id="meldung" role="alert"></p>
+</form>
+<main id="buch" hidden></main>
+<script>
+const PAKET = {"salt": "AFvkUWg2ZMcab8tIVzLSFg==", "iv": "fyh/Vh05mvzuK7FF", "runden": 600000, "daten": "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"};
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = s => s.toLowerCase().replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"").replace(/strasse/g,"str");
+
+async function oeffnen(wort){
+  const roh = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(wort)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(PAKET.salt),iterations:PAKET.runden}, roh, {name:"AES-GCM",length:256}, false, ["decrypt"]);
+  const klar = await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(PAKET.iv)}, key, b64(PAKET.daten));
+  return JSON.parse(new TextDecoder().decode(klar));
+}
+
+$("tor").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("meldung").textContent = "Karte wird entfaltet …";
+  let d;
+  try { d = await oeffnen($("wort").value); }
+  catch {
+    $("meldung").textContent = "Hm, falsch abgebogen. Versuch's nochmal.";
+    const t = $("tor"); t.classList.remove("wackel"); void t.offsetWidth; t.classList.add("wackel");
+    return;
+  }
+  $("tor").hidden = true;
+  $("buch").innerHTML = d.html; $("buch").hidden = false;
+  scrollTo(0,0);
+  zeigen(d.sparbuch);
+});
+
+function zeigen({ziel, eintraege}){
+  const euro = n => Math.round(n).toLocaleString("de-DE") + " €";
+  const summe = eintraege.reduce((s,e) => s + e.betrag, 0);
+  const anteil = Math.min(summe / ziel, 1);
+  $("ziel").textContent = euro(ziel);
+  $("rest").textContent = anteil < 1 ? "noch " + euro(ziel - summe) : "geschafft!";
+  for (const e of eintraege) {
+    const tr = $("log").insertRow();
+    for (const t of [e.datum.split("-").reverse().join("."), e.anlass, e.von, "+ " + euro(e.betrag)]) tr.insertCell().textContent = t;
+  }
+  const leer = $("log").insertRow(); leer.className = "leer";
+  for (const t of ["??.??.", "nächster Geburtstag", "du?", "…"]) leer.insertCell().textContent = t;
+  route(ziel, anteil, summe, euro);
+}
+
+function route(ziel, anteil, summe, euro){
+  const svg = $("route"), NS = "http://www.w3.org/2000/svg";
+  const neu = (tag, attr, text, in_ = svg) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attr) el.setAttribute(k, attr[k]);
+    if (text) el.textContent = text;
+    return in_.appendChild(el);
+  };
+  // Landschaft: See, Berg und ein paar Tannen
+  neu("path",{d:"M250 470q60-28 100 6t-20 62q-70 22-98-14t18-54z",fill:"#a9c6c9"});
+  neu("path",{d:"M40 190 150 55l45 55 30-30 100 115z",fill:"#cfc4a3"});
+  neu("path",{d:"M150 55l-24 30 17-7 9 12 12-10 12 6z",fill:"#fffdf8"});
+  for (const [x,y] of [[40,520],[62,505],[84,530],[300,380],[322,396],[30,300],[52,318],[330,250],[150,430],[172,446],[205,250]])
+    neu("path",{d:`M${x} ${y-24}l-11 24h22z`,fill:"#3f5b45",opacity:.75});
+  const d = "M70 565C200 560 330 540 290 460S60 450 70 370S310 340 290 270S110 250 120 190S170 135 215 112";
+  neu("path",{d,fill:"none",stroke:"#8a7448","stroke-width":5,"stroke-dasharray":"3 9","stroke-linecap":"round"});
+  const weg = neu("path",{d,fill:"none",stroke:"#b5482f","stroke-width":6,"stroke-linecap":"round"});
+  const L = weg.getTotalLength();
+  const etappen = [[0,"Basislager"],[.25,"Aussichtsbank"],[.5,"Halbzeit-Hütte"],[.75,"Gipfel in Sicht"]];
+  for (const [t,name] of etappen) {
+    const p = weg.getPointAtLength(t*L), links = p.x > 180;
+    neu("circle",{cx:p.x,cy:p.y,r:7,fill:"#f3ead7",stroke:"#2f2a22","stroke-width":2.5});
+    const a = {x:p.x + (links?-14:14), "text-anchor": links?"end":"start", fill:"#2f2a22", stroke:"#ece5cc", "stroke-width":4, "paint-order":"stroke"};
+    neu("text",{...a,y:p.y+19,"font-size":13},name);
+    neu("text",{...a,y:p.y+33,"font-size":11},euro(t*ziel));
+  }
+  // Ziel: Auto mit aufgeklapptem Dachzelt
+  const z = neu("g",{transform:"translate(215 62)"});
+  neu("path",{d:"M0 48v-14l12-2 10-15h40l12 16 14 3v12z",fill:"#3f5b45"},null,z);
+  for (const x of [20,68]) neu("circle",{cx:x,cy:48,r:8,fill:"#2f2a22",stroke:"#ece5cc","stroke-width":2},null,z);
+  neu("path",{d:"M20 14V0h46v14z",fill:"#b5482f"},null,z);
+  neu("path",{d:"M36 12l7-9 7 9z",fill:"#f2c94c"},null,z);
+  neu("path",{d:"M16-6h54v7H16zM16 12h54v5H16z",fill:"#fffdf8",stroke:"#2f2a22","stroke-width":1.5},null,z);
+  neu("text",{x:260,y:134,"text-anchor":"middle","font-size":13,fill:"#2f2a22",stroke:"#ece5cc","stroke-width":4,"paint-order":"stroke"},"Dachzelt · " + euro(ziel));
+  // Wir: eine Stecknadel, die den Weg hochläuft
+  const nadel = neu("g",{});
+  neu("path",{d:"M0 0C-4-12-15-18-15-29a15 15 0 1 1 30 0C15-18 4-12 0 0z",fill:"#b5482f",stroke:"#fffdf8","stroke-width":2.5},null,nadel);
+  neu("text",{x:0,y:-24,"text-anchor":"middle","font-size":15,fill:"#fff"},"♥",nadel);
+  neu("text",{x:20,y:-26,"font-size":14,fill:"#b5482f",stroke:"#ece5cc","stroke-width":4,"paint-order":"stroke"},"wir sind hier",nadel);
+  const setzen = f => {
+    const p = weg.getPointAtLength(f*anteil*L);
+    nadel.setAttribute("transform",`translate(${p.x} ${p.y})`);
+    weg.style.strokeDasharray = `${Math.max(f*anteil*L,.1)} ${L}`;
+    $("stand").textContent = euro(f*summe);
+  };
+  setzen(0);
+  const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    let start;
+    const schritt = t => {
+      start ??= t;
+      const f = ruhig ? 1 : Math.min((t-start)/2600, 1);
+      setzen(1 - Math.pow(1-f, 3));
+      if (f < 1) requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  }, {threshold:.45}).observe(svg);
+}
+</script>
+</body>
+</html>
