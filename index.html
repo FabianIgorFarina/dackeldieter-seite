@@ -61,6 +61,26 @@ details{background:var(--karte);border:1px solid var(--linie);border-radius:.9re
 summary{cursor:pointer;font-weight:600;padding:.7rem 0}
 details p{margin:.2em 0 .9em;color:var(--mute)}
 footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);color:var(--mute);font-size:.9rem}
+.foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;background:var(--teal2)}
+.phase .foto{margin-bottom:.7rem}
+.wb{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem}
+.wb .karte{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.wb .foto{border-radius:0}
+.wb .inh{padding:1rem 1.2rem 1.2rem}
+.wb h3{font-size:1.2rem}
+.wb dl{margin:.4rem 0 0}
+.wb dt{font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-top:.7rem}
+.wb dd{margin:.1rem 0 0;font-size:.97rem;color:var(--ink)}
+.wb dd.nein{color:var(--rot)}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;border-radius:2rem;padding:.1rem .6rem;margin:.1rem .25rem .1rem 0;background:var(--teal2);color:var(--teal)}
+.tag.r{background:var(--rot2);color:var(--rot)}
+.auf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.6rem,1fr));gap:1rem}
+.auf .karte{padding:0;overflow:hidden}
+.auf .foto{border-radius:0}
+.auf .inh{padding:.8rem 1rem 1rem}
+.auf h3{font-size:1.05rem;margin-bottom:.2em}
+.auf p{font-size:.92rem;margin:0}
+.credits{font-size:.8rem;line-height:1.5}
 @media print{nav{display:none}header{background:none;color:#000;padding:1rem 0}details{break-inside:avoid}}
 </style>
 </head>
@@ -72,7 +92,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);col
   </div>
 </header>
 <nav><div class="wrap">
-  <a href="#arten">Wundarten</a><a href="#heilung">Heilung</a><a href="#time">TIME</a><a href="#auflagen">Auflagen</a><a href="#erste-hilfe">Erste Hilfe</a><a href="#arzt">Wann zum Arzt?</a><a href="#doku">Dokumentation</a>
+  <a href="#arten">Wundarten</a><a href="#heilung">Heilung</a><a href="#time">TIME</a><a href="#wundbild">Wundbild erkennen</a><a href="#auflagen">Auflagen</a><a href="#erste-hilfe">Erste Hilfe</a><a href="#arzt">Wann zum Arzt?</a><a href="#doku">Dokumentation</a>
 </div></nav>
 
 <main class="wrap">
@@ -90,11 +110,11 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);col
 <section id="heilung">
   <h2>Die drei Phasen der Wundheilung</h2>
   <div class="zeit" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p class="hinweis">Die Zeiträume sind Richtwerte. Sie überlappen sich und hängen von Wunde, Alter und Begleiterkrankungen ab.</p>
+  <p class="hinweis">Die Zeiträume sind Richtwerte. Sie überlappen sich und hängen von Wunde, Alter und Begleiterkrankungen ab. Die Fotos zeigen dieselbe Fingerkuppenwunde an Tag 2, Tag 8 und Tag 28.</p>
   <div class="phasen" style="margin-top:1.6rem">
-    <div class="phase p1"><div class="z">Tag 1 bis 3</div><h3>Exsudative Phase</h3><p>Blutstillung, Entzündung, Reinigung. Rötung, Wärme, Schwellung und Schmerz sind hier normal. Abwehrzellen räumen Keime und totes Gewebe ab.</p></div>
-    <div class="phase p2"><div class="z">Tag 4 bis 10</div><h3>Proliferative Phase</h3><p>Neues Gewebe baut sich auf (Granulation). Gesundes Granulationsgewebe ist hellrot, feucht und gekörnt. Die Wunde zieht sich zusammen.</p></div>
-    <div class="phase p3"><div class="z">ab Tag 10, über Wochen</div><h3>Regenerative Phase</h3><p>Epithel wächst von den Rändern über die Wunde. Das Narbengewebe reift und gewinnt an Festigkeit, bleibt aber schwächer als gesunde Haut.</p></div>
+    <div class="phase p1"><img class="foto" loading="lazy" src="img/phase-tag2.jpg" alt="Frische Schnittwunde an der Daumenkuppe, zwei Tage nach der Verletzung"><div class="z">Tag 1 bis 3</div><h3>Exsudative Phase</h3><p>Blutstillung, Entzündung, Reinigung. Rötung, Wärme, Schwellung und Schmerz sind hier normal. Abwehrzellen räumen Keime und totes Gewebe ab.</p></div>
+    <div class="phase p2"><img class="foto" loading="lazy" src="img/phase-tag8.jpg" alt="Dieselbe Wunde nach acht Tagen mit trockener Kruste"><div class="z">Tag 4 bis 10</div><h3>Proliferative Phase</h3><p>Neues Gewebe baut sich auf (Granulation). Gesundes Granulationsgewebe ist hellrot, feucht und gekörnt. Die Wunde zieht sich zusammen.</p></div>
+    <div class="phase p3"><img class="foto" loading="lazy" src="img/phase-tag28.jpg" alt="Dieselbe Wunde nach 28 Tagen, Haut geschlossen"><div class="z">ab Tag 10, über Wochen</div><h3>Regenerative Phase</h3><p>Epithel wächst von den Rändern über die Wunde. Das Narbengewebe reift und gewinnt an Festigkeit, bleibt aber schwächer als gesunde Haut.</p></div>
   </div>
   <div class="karten" style="margin-top:1.2rem">
     <div class="karte"><h3>Primäre Heilung</h3><p>Glatte, saubere Wundränder liegen aneinander (Naht, Klammer, Kleber). Es bleibt eine feine Narbe.</p></div>
@@ -113,8 +133,77 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);col
   </div>
 </section>
 
+<section id="wundbild">
+  <h2>Wundbild erkennen und Auflage wählen</h2>
+  <p>Entscheidend sind <b>Wundgrund</b> (was sieht man?) und <b>Exsudat</b> (wie nass ist die Wunde?). Die folgenden Karten ordnen typische Wundbilder passenden Auflagen zu.</p>
+  <div class="wb">
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/abrasion.jpg" alt="Frische Schürfwunde an der Handfläche, rosa und feucht glänzend"><div class="inh">
+      <h3>Oberflächliche, saubere Wunde</h3>
+      <span class="tag">z. B. Schürfwunde</span>
+      <dl><dt>So erkennst du es</dt><dd>Rosa bis hellrot, feucht glänzend, nur die oberen Hautschichten fehlen. Wenig bis mäßig Wundflüssigkeit.</dd>
+      <dt>Geeignet</dt><dd>Hydrokolloid, Silikon-Wundkontaktschicht, einfaches Pflaster.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Offen und trocken lassen. Eine Kruste verzögert die Heilung.</dd></dl></div></div>
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/granulation.jpg" alt="Hellrotes, gekörntes Granulationsgewebe im Wundgrund"><div class="inh">
+      <h3>Granulierende, nässende Wunde</h3>
+      <span class="tag">Proliferative Phase</span>
+      <dl><dt>So erkennst du es</dt><dd>Hellrot, feucht, gekörnte Oberfläche wie eine Himbeere. Der Wundgrund liegt etwas höher oder gleich mit der Haut. Mäßig bis viel Exsudat.</dd>
+      <dt>Geeignet</dt><dd>Schaumverband. Bei starker Nässe Alginat oder Hydrofaser darunter.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Hydrogel (zu viel Feuchtigkeit). Dichte Folien bei starker Nässe, sie weichen die Umgebung auf.</dd></dl></div></div>
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/belag.jpg" alt="Tiefes Druckgeschwür mit gelblichem Fibrinbelag"><div class="inh">
+      <h3>Tiefe Wunde mit Belag</h3>
+      <span class="tag">z. B. Dekubitus Grad 3 bis 4</span><span class="tag r">ärztlich versorgen</span>
+      <dl><dt>So erkennst du es</dt><dd>Gelblich, weißlich oder schmierig (Fibrin). Die Wunde reicht tief und hat oft Taschen. Meist viel Exsudat.</dd>
+      <dt>Geeignet</dt><dd>Alginat oder Hydrofaser zum Auffüllen der Höhle, Schaumverband als Abdeckung. Belag wird durch Fachpersonal abgetragen.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Selbst behandeln. Tiefe Wunden brauchen ärztliche Anordnung und Druckentlastung.</dd></dl></div></div>
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/nekrose.jpg" alt="Wunde mit trockener, braun-schwarzer Nekrose"><div class="inh">
+      <h3>Trockene Nekrose</h3>
+      <span class="tag r">ärztlich beurteilen lassen</span>
+      <dl><dt>So erkennst du es</dt><dd>Braun bis schwarz, hart und trocken, fest mit dem Wundgrund verbunden. Kaum Exsudat.</dd>
+      <dt>Geeignet</dt><dd>Hydrogel zum Aufweichen, danach Abtragen (Débridement) durch Fachpersonal. Anschließend wie eine feuchte, belegte Wunde.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Feucht aufweichen, wenn die Durchblutung schlecht ist (Ferse, diabetischer Fuß, pAVK). Dort entscheidet der Arzt.</dd></dl></div></div>
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/epithel.jpg" alt="Abheilende Wunde mit rosa Epithel am Rand"><div class="inh">
+      <h3>Wunde in der Abheilung</h3>
+      <span class="tag">Regenerative Phase</span>
+      <dl><dt>So erkennst du es</dt><dd>Rosa, zarte neue Haut wächst vom Rand über die Wunde. Kaum Exsudat, Wundfläche flach.</dd>
+      <dt>Geeignet</dt><dd>Dünne Hydrokolloid- oder Silikonauflage, selten wechseln. Den Schutz vor Reibung beibehalten.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Häufiges Abziehen. Es reißt das neue Epithel ein.</dd></dl></div></div>
+
+    <div class="karte"><img class="foto" loading="lazy" src="img/ulcus-venosum.jpg" alt="Flaches Geschwür am Unterschenkel mit verfärbter Haut"><div class="inh">
+      <h3>Venöses Beingeschwür</h3>
+      <span class="tag">Ulcus cruris venosum</span><span class="tag r">ärztlich abklären</span>
+      <dl><dt>So erkennst du es</dt><dd>Am Unterschenkel, oft innen über dem Knöchel. Flach, unregelmäßig, nässend. Umgebung geschwollen, bräunlich verfärbt, oft juckend.</dd>
+      <dt>Geeignet</dt><dd>Schaumverband oder Alginat, <b>zusätzlich Kompressionstherapie</b>. Sie ist die eigentliche Therapie.</dd>
+      <dt>Eher nicht</dt><dd class="nein">Kompression ohne vorherige Arterienprüfung (ABI). Bei arterieller Durchblutungsstörung kann sie schaden.</dd></dl></div></div>
+
+  </div>
+  <p class="hinweis" style="margin-top:1rem">Warnzeichen wie zunehmende Schmerzen, Eiter, Geruch oder eine sich ausbreitende Rötung gehen jeder Auflagenwahl vor. Dann ärztlich abklären lassen.</p>
+</section>
+
 <section id="auflagen">
   <h2>Wundauflagen im Überblick</h2>
+  <div class="auf" style="margin-bottom:1.4rem">
+    <div class="karte"><img class="foto" loading="lazy" src="img/hydrokolloid.jpg" alt="Hydrokolloid-Wundauflage, hautfarbene Platte"><div class="inh"><h3>Hydrokolloid</h3><p>Dünne, hautfarbene Platte. Quillt zu einem Gel.</p></div></div>
+    <div class="karte"><img class="foto" loading="lazy" src="img/schaum.jpg" alt="Schaumverband mit hautfarbener Außenfolie"><div class="inh"><h3>Schaumverband</h3><p>Weicher Schaumstoff mit Außenfolie. Saugt und polstert.</p></div></div>
+    <div class="karte"><img class="foto" loading="lazy" src="img/alginat.jpg" alt="Alginat-Wundauflage, weiße Faservlies-Kompresse"><div class="inh"><h3>Alginat</h3><p>Weiches Faservlies aus Algen. Wird zum Gel und füllt Höhlen.</p></div></div>
+    <div class="karte"><img class="foto" loading="lazy" src="img/hydrofaser.jpg" alt="Hydrofaser-Wundauflage, weiße Vliesauflage"><div class="inh"><h3>Hydrofaser</h3><p>Flaches Vlies. Saugt senkrecht auf und hält das Exsudat.</p></div></div>
+    <div class="karte"><img class="foto" loading="lazy" src="img/hydrogel.jpg" alt="Hydrogel-Wundauflage, gelbliche Gelplatte"><div class="inh"><h3>Hydrogel</h3><p>Wasserreiches Gel. Gibt Feuchtigkeit ab, löst Beläge.</p></div></div>
+  </div>
+  <h3>Faustregel nach Exsudat</h3>
+  <div class="tabwrap" style="margin-bottom:1.6rem"><table>
+    <thead><tr><th>Wundflüssigkeit</th><th>Wundbild</th><th>Auflage</th></tr></thead>
+    <tbody>
+      <tr><td><b>keine / trocken</b></td><td>Nekrose, trockener Belag</td><td>Hydrogel (nach ärztlicher Abklärung)</td></tr>
+      <tr><td><b>gering</b></td><td>oberflächlich, Epithelisierung</td><td>Hydrokolloid, Silikon-Kontaktschicht, Pflaster</td></tr>
+      <tr><td><b>mäßig</b></td><td>granulierend</td><td>Schaumverband, Hydrokolloid</td></tr>
+      <tr><td><b>stark</b></td><td>tief, belegt, Höhle</td><td>Alginat oder Hydrofaser plus Schaumverband</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Alle Auflagen im Vergleich</h3>
   <p>Moderne Wundversorgung setzt auf <b>feuchte Wundbehandlung</b>. Die Wunde soll weder austrocknen noch aufweichen.</p>
   <div class="tabwrap"><table>
     <thead><tr><th>Auflage</th><th>Geeignet bei</th><th>Hinweis</th></tr></thead>
@@ -173,6 +262,9 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);col
 <footer>
   <div class="wrap">
     <p><b>Hinweis:</b> Diese Seite bietet allgemeine Informationen zu Lernzwecken. Sie ersetzt keine Diagnose und keine Behandlung durch medizinisches Fachpersonal. Bei Unsicherheit oder Verschlechterung bitte ärztlichen Rat einholen, im Notfall 112.</p>
+  </div>
+  <div class="wrap credits">
+    <p><b>Bildnachweis</b> (Wikimedia Commons): Fingerkuppenwunde Tag 2, 8 und 28: Sintegrity, CC BY-SA 4.0. Granulationsgewebe: Linuxfox00, gemeinfrei. Schürfwunde und abheilende Wunde: Jpbarrass, gemeinfrei. Dekubitus mit Nekrose: AfroBrazilian, CC BY-SA 4.0. Dekubitus Grad 4: Ibrahim Husain Meraj, CC BY-SA 4.0. Ulcus cruris: Robodoc, CC BY-SA 3.0. Hydrokolloid und Schaumverband: Enter, CC BY-SA 4.0. Alginat, Hydrofaser und Hydrogel: Korrupt, CC BY-SA 4.0. Die Fotos wurden zugeschnitten und verkleinert. Lizenzen: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC BY-SA 3.0</a>.</p>
   </div>
 </footer>
 </body>
