@@ -105,6 +105,11 @@ details ul{padding-left:1.1rem}
 
 footer{margin-top:2.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--linie);color:var(--mute);font-size:.88rem}
 footer .wrap>p{margin:.4em 0 .9em}
+.quelle{font-size:.82rem;color:var(--mute);margin:.7rem 0 0}
+.quelle a{white-space:nowrap}
+.qliste{padding-left:1.1rem;font-size:.92rem}
+.qliste li{margin-bottom:.5rem}
+.qliste span{display:block;color:var(--mute);font-size:.82rem}
 .credits{font-size:.78rem;line-height:1.5}
 .oben{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:2.9rem;height:2.9rem;border-radius:50%;background:var(--gruen);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:6}
 
@@ -139,7 +144,7 @@ footer .wrap>p{margin:.4em 0 .9em}
   </div>
 </header>
 <nav aria-label="Abschnitte"><div class="wrap">
-  <a href="#wundbild">Wundbild</a><a href="#faustregel">Exsudat</a><a href="#auflagen">Auflagen</a><a href="#verbandwechsel">Verbandwechsel</a><a href="#warnzeichen">Warnzeichen</a><a href="#time">TIME</a><a href="#heilung">Heilung</a><a href="#arten">Wundarten</a><a href="#doku">Dokumentation</a>
+  <a href="#wundbild">Wundbild</a><a href="#faustregel">Exsudat</a><a href="#auflagen">Auflagen</a><a href="#verbandwechsel">Verbandwechsel</a><a href="#warnzeichen">Warnzeichen</a><a href="#time">TIME</a><a href="#heilung">Heilung</a><a href="#arten">Wundarten</a><a href="#doku">Dokumentation</a><a href="#quellen">Quellen</a>
 </div></nav>
 
 <main class="wrap">
@@ -153,15 +158,15 @@ footer .wrap>p{margin:.4em 0 .9em}
       <h3>Oberflächliche Wunde</h3>
       <span class="tag">Schürfwunde</span><span class="tag">Hautriss (Skin Tear)</span>
       <dl><dt>Erkennen</dt><dd>Rosa bis hellrot, feucht glänzend. Nur die oberen Hautschichten fehlen. Wenig bis mäßig Exsudat.</dd>
-      <dt>Geeignet</dt><dd>Silikon-Wundkontaktschicht oder Schaumverband mit Silikonhaftung. Bei wenig Exsudat auch dünnes Hydrokolloid. Beim Skin Tear den Hautlappen vorher zurücklegen.</dd>
-      <dt>Vermeiden</dt><dd class="nein">Mullkompresse direkt auf der Wunde (verklebt). Stark klebende Pflaster auf fragiler Haut.</dd></dl></div></div>
+      <dt>Geeignet</dt><dd>Silikon-Wundkontaktschicht oder Schaumverband mit Silikonhaftung. Beim Skin Tear den Hautlappen zurücklegen und mit einem Pfeil auf dem Verband die Abziehrichtung markieren (in Richtung des Lappens abziehen).</dd>
+      <dt>Vermeiden</dt><dd class="nein">Mullkompresse direkt auf der Wunde (verklebt). Bei Skin Tears und fragiler Haut kein Hydrokolloid, keine Folie, keine stark klebenden Pflaster.</dd></dl></div></div>
 
     <div class="karte"><img class="foto" loading="lazy" src="img/granulation.jpg" alt="Hellrotes, gekörntes Granulationsgewebe im Wundgrund"><div class="inh">
       <h3>Granulierende Wunde</h3>
       <span class="tag">Proliferationsphase</span>
       <dl><dt>Erkennen</dt><dd>Hellrot, feucht, fein gekörnt. Füllt den Defekt vom Wundgrund her auf. Mäßig bis viel Exsudat.</dd>
       <dt>Geeignet</dt><dd>Schaumverband. Bei viel Exsudat zusätzlich Alginat oder Hydrofaser als Wundfüller.</dd>
-      <dt>Vermeiden</dt><dd class="nein">Hydrogel (zu viel Feuchtigkeit). Austrocknen lassen. Granulation, die glasig über das Hautniveau wächst (Hypergranulation), melden.</dd></dl></div></div>
+      <dt>Vermeiden</dt><dd class="nein">Hydrogel bei viel Exsudat (Mazeration). Austrocknen lassen. Granulation, die glasig über das Hautniveau wächst (Hypergranulation), melden.</dd></dl></div></div>
 
     <div class="karte"><img class="foto" loading="lazy" src="img/belag.jpg" alt="Tiefes Druckgeschwür mit gelblichem Fibrinbelag"><div class="inh">
       <h3>Tiefe Wunde mit Belag</h3>
@@ -181,7 +186,7 @@ footer .wrap>p{margin:.4em 0 .9em}
       <h3>Wunde in der Abheilung</h3>
       <span class="tag">Epithelisierungsphase</span>
       <dl><dt>Erkennen</dt><dd>Zartrosa neue Haut wächst vom Rand über die Wunde. Flach, kaum Exsudat.</dd>
-      <dt>Geeignet</dt><dd>Dünnes Hydrokolloid, Silikonauflage oder Transparentfolie. Lange Wechselintervalle, Schutz vor Reibung und Druck.</dd>
+      <dt>Geeignet</dt><dd>Dünnes Hydrokolloid oder Silikonauflage. Lange Wechselintervalle, Schutz vor Reibung und Druck.</dd>
       <dt>Vermeiden</dt><dd class="nein">Häufige Verbandwechsel und kräftiges Abziehen. Das neue Epithel reißt leicht ein.</dd></dl></div></div>
 
     <div class="karte"><img class="foto" loading="lazy" src="img/ulcus-venosum.jpg" alt="Flaches Geschwür am Unterschenkel mit bräunlich verfärbter Haut"><div class="inh">
@@ -189,9 +194,10 @@ footer .wrap>p{margin:.4em 0 .9em}
       <span class="tag">Ulcus cruris venosum</span><span class="tag r">ärztliche Anordnung</span>
       <dl><dt>Erkennen</dt><dd>Am Unterschenkel, oft innen über dem Knöchel. Flach, unregelmäßig begrenzt, nässend. Haut ringsum geschwollen, bräunlich verfärbt, oft ekzematös.</dd>
       <dt>Geeignet</dt><dd>Schaumverband oder Alginat, Wundumgebung mit Hautschutz versorgen. Die eigentliche Therapie ist die <b>Kompression</b>.</dd>
-      <dt>Vermeiden</dt><dd class="nein">Kompression ohne ärztliche Anordnung und ohne Ausschluss einer relevanten arteriellen Durchblutungsstörung (z. B. Knöchel-Arm-Index).</dd></dl></div></div>
+      <dt>Vermeiden</dt><dd class="nein">Kompression ohne ärztliche Anordnung und ohne Ausschluss einer relevanten arteriellen Durchblutungsstörung. Keine Kompression bei Knöchel-Arm-Index unter 0,5 oder Knöchelarteriendruck unter 60 mmHg. Bei Diabetes ist der Index oft falsch hoch.</dd></dl><p class="quelle">Mehr dazu: <a href="https://register.awmf.org/de/leitlinien/detail/037-009">S2k Ulcus cruris venosum</a> · <a href="https://register.awmf.org/de/leitlinien/detail/037-005">S2k Kompression</a></p></div></div>
 
   </div>
+  <p class="quelle">Mehr dazu: <a href="https://register.awmf.org/de/leitlinien/detail/091-001">S3-Leitlinie 091-001</a> · <a href="https://www.icwunden.de/">ICW-Standards</a> · <a href="https://woundsinternational.com/wp-content/uploads/2025/05/ISTAP25_CD_Skin-tears_WINT_web.pdf">ISTAP Skin Tears</a> · <a href="https://www.internationalguideline.com/">EPUAP Dekubitus</a></p>
 </section>
 
 <section id="faustregel">
@@ -199,7 +205,7 @@ footer .wrap>p{margin:.4em 0 .9em}
   <p class="lead">Ziel ist ein <b>feuchtes, aber nicht nasses</b> Wundmilieu. Die Auflage gleicht aus, was der Wunde fehlt oder zu viel ist.</p>
   <div class="regel">
     <div class="x0"><b>Trocken</b><span>Nekrose, trockener Belag → Hydrogel (nur nach ärztlicher Freigabe, siehe Nekrose)</span></div>
-    <div class="x1"><b>Wenig</b><span>oberflächlich, Epithelisierung → Hydrokolloid, Silikon-Kontaktschicht, Folie</span></div>
+    <div class="x1"><b>Wenig</b><span>oberflächlich, Epithelisierung → Hydrokolloid, Silikon-Kontaktschicht (Folie nur bei trockenen, verschlossenen Wunden)</span></div>
     <div class="x2"><b>Mäßig</b><span>granulierend → Schaumverband</span></div>
     <div class="x3"><b>Viel</b><span>tief, belegt, Höhle → Alginat oder Hydrofaser plus Schaumverband</span></div>
   </div>
@@ -209,16 +215,17 @@ footer .wrap>p{margin:.4em 0 .9em}
 <section id="auflagen">
   <h2>Wundauflagen</h2>
   <div class="raster auf">
-    <div class="karte"><img class="foto" loading="lazy" src="img/hydrokolloid.jpg" alt="Hydrokolloid-Wundauflage, hautfarbene Platte"><div class="inh"><h3>Hydrokolloid</h3><p>Wenig bis mäßig nässende, saubere Wunden. Bildet ein gelbliches, riechendes Gel. Das ist kein Eiter.</p><p class="nein">Nicht bei Infektion, tiefen Wunden, diabetischem Fuß oder pAVK.</p></div></div>
+    <div class="karte"><img class="foto" loading="lazy" src="img/hydrokolloid.jpg" alt="Hydrokolloid-Wundauflage, hautfarbene Platte"><div class="inh"><h3>Hydrokolloid</h3><p>Wenig bis mäßig nässende, saubere Wunden. Bildet ein gelbliches, riechendes Gel. Das ist kein Eiter.</p><p class="nein">Nicht bei Infektion, tiefen Wunden, freiliegenden Sehnen oder Knochen, diabetischem Fuß, pAVK, fragiler Haut oder Skin Tears.</p></div></div>
     <div class="karte"><img class="foto" loading="lazy" src="img/schaum.jpg" alt="Schaumverband mit hautfarbener Außenfolie"><div class="inh"><h3>Schaumverband</h3><p>Mäßig bis viel Exsudat. Saugt, polstert, oft mit Silikonhaftung. Etwa 2 cm über den Wundrand überlappen lassen.</p><p class="nein">Wenig sinnvoll bei trockenen Wunden.</p></div></div>
     <div class="karte"><img class="foto" loading="lazy" src="img/alginat.jpg" alt="Alginat-Wundauflage, weißes Faservlies"><div class="inh"><h3>Alginat</h3><p>Viel Exsudat, tiefe Wunden, auch leicht blutende Wunden. Wird zum Gel, locker einlegen. Braucht einen Sekundärverband.</p><p class="nein">Nicht bei trockenen Wunden.</p></div></div>
     <div class="karte"><img class="foto" loading="lazy" src="img/hydrofaser.jpg" alt="Hydrofaser-Wundauflage, weißes Vlies"><div class="inh"><h3>Hydrofaser</h3><p>Viel Exsudat. Saugt senkrecht und schützt so den Wundrand vor Mazeration. Braucht einen Sekundärverband.</p><p class="nein">Nicht bei trockenen Wunden.</p></div></div>
     <div class="karte"><img class="foto" loading="lazy" src="img/hydrogel.jpg" alt="Hydrogel-Wundauflage, gelbliche Gelplatte"><div class="inh"><h3>Hydrogel</h3><p>Trockene Beläge und Nekrosen. Gibt Feuchtigkeit ab und löst Beläge. Wundumgebung schützen, Sekundärverband nötig.</p><p class="nein">Nicht bei viel Exsudat.</p></div></div>
     <div class="karte"><div class="ohne">Silikon-<br>Kontakt­schicht</div><div class="inh"><h3>Wundkontaktschicht</h3><p>Gitter mit Silikon, haftet nicht an der Wunde. Für schmerzhafte, fragile Wunden und Skin Tears. Exsudat geht in den Sekundärverband.</p></div></div>
     <div class="karte"><div class="ohne">Transparent­folie</div><div class="inh"><h3>Transparentfolie</h3><p>Semipermeabel. Für trockene, primär verschlossene OP-Wunden und zur Abdeckung. Wunde bleibt sichtbar.</p><p class="nein">Nicht bei Exsudat oder Infektion.</p></div></div>
-    <div class="karte"><div class="ohne">Antiseptische Auflage</div><div class="inh"><h3>Antimikrobiell</h3><p>Zum Beispiel Silber oder PHMB. Bei lokaler Infektion oder hoher Infektionsgefahr, nach ärztlicher Anordnung. Zeitlich begrenzt, nach etwa 14 Tagen neu bewerten.</p></div></div>
+    <div class="karte"><div class="ohne">Antiseptische Auflage</div><div class="inh"><h3>Antimikrobiell</h3><p>Zum Beispiel Silber oder PHMB. Bei lokaler Infektion oder hoher Infektionsgefahr, nach ärztlicher Anordnung. Zeitlich begrenzt, spätestens nach 10 bis 14 Tagen kritisch überprüfen.</p></div></div>
   </div>
   <p class="hinweis">Herstellerangaben zur Liegedauer beachten. Hausinterne Standards und die Produktliste des Hauses haben Vorrang.</p>
+  <p class="quelle">Mehr dazu: <a href="https://register.awmf.org/de/leitlinien/detail/091-001">S3-Leitlinie 091-001</a> · <a href="https://www.icwunden.de/">ICW-Standards</a></p>
 </section>
 
 <section id="verbandwechsel">
@@ -234,7 +241,8 @@ footer .wrap>p{margin:.4em 0 .9em}
     <li><b>Neue Auflage</b> passend zum Wundbild anlegen und fixieren.</li>
     <li><b>Abschluss:</b> Material entsorgen, Händedesinfektion, dokumentieren, nächsten Wechsel festlegen.</li>
   </ol>
-  <div class="achtung"><b>Achtung:</b> Bei mehreren Wunden immer zuerst die aseptischen, dann die septischen versorgen. Octenidin-haltige Lösungen nie unter Druck in Wundhöhlen oder Fisteln spritzen. Es muss immer ein Abfluss gesichert sein, sonst drohen schwere Gewebeschäden.</div>
+  <div class="achtung"><b>Achtung:</b> Bei mehreren Wunden immer zuerst die aseptischen, dann die septischen versorgen. Octenidin-Lösungen (z. B. Octenisept) nur oberflächlich mit Tupfer oder Spray anwenden. Nie mit Spritze in Wundhöhlen, Fisteln oder Stichkanäle einbringen, sonst drohen schwere Gewebeschäden. Höhlen nur spülen, wenn ein freier Abfluss gesichert ist, Spüllösung nach ärztlicher Anordnung. Einwirkzeit des Antiseptikums laut Hersteller einhalten, Spüllösungen körperwarm anwenden.</div>
+  <p class="quelle">Mehr dazu: <a href="https://www.bfarm.de/SharedDocs/Risikoinformationen/Pharmakovigilanz/DE/RHB/2011/rhb-octenisept.html">Rote-Hand-Brief Octenisept (BfArM)</a> · <a href="https://www.akdae.de/arzneimittelsicherheit/bekanntgaben/newsdetail/schwere-gewebeschadigungen-nach-spulung-tiefer-wunden-mit-octeniseptr-aus-der-uaw-datenbank">AkdÄ 2017</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29262416/">Konsensus Wundantiseptik</a> · <a href="https://www.icwunden.de/">ICW-Standards</a></p>
 </section>
 
 <section id="warnzeichen">
@@ -242,11 +250,12 @@ footer .wrap>p{margin:.4em 0 .9em}
   <div class="warn">
     <h3>Sofort ärztlich informieren</h3>
     <ul>
-      <li>Fieber, Schüttelfrost, schneller Puls, Verwirrtheit: Verdacht auf systemische Infektion oder Sepsis</li>
+      <li>Fieber, Schüttelfrost, schneller Puls, schnelle Atmung, niedriger Blutdruck, Verwirrtheit: Verdacht auf systemische Infektion oder Sepsis</li>
       <li>Rasch zunehmende Rötung oder Schwellung, roter Streifen (Lymphangitis)</li>
       <li>Knistern unter der Haut, sehr starker Schmerz, grau-livide Verfärbung</li>
       <li>Nachblutung, aufgehende OP-Naht (Dehiszenz)</li>
       <li>Jede neue Wunde am Fuß bei Diabetes</li>
+      <li>Unter Kompression: zunehmender Schmerz, Taubheit, kalte, blasse oder blaue Zehen → Verband sofort lösen</li>
     </ul>
   </div>
   <div class="warn gelb">
@@ -255,10 +264,11 @@ footer .wrap>p{margin:.4em 0 .9em}
       <li>Lokale Infektionszeichen: Rötung, Überwärmung, Schwellung, zunehmender Schmerz, Eiter, Geruch nach der Reinigung, plötzlich mehr Exsudat</li>
       <li>Neue Nekrose, freiliegende Sehnen oder Knochen</li>
       <li>Neu entstandener Dekubitus</li>
-      <li>Keine Heilungstendenz nach 2 bis 4 Wochen trotz fachgerechter Versorgung</li>
-      <li>Unklarer Tetanus-Impfschutz bei Verletzungswunden</li>
+      <li>Wirksamkeit der Therapie spätestens alle 4 Wochen prüfen. Nach 6 Wochen leitliniengerechter Behandlung ohne Heilungstendenz andere Ursachen ärztlich abklären lassen.</li>
+      <li>Tetanus: Bei jeder Verletzungswunde den Impfschutz prüfen. Arzt informieren, wenn der Status unklar ist, weniger als 3 Impfungen vorliegen oder die letzte Impfung mindestens 10 Jahre (kleine, saubere Wunde) bzw. mindestens 5 Jahre (tiefe oder verschmutzte Wunde, Biss, Verbrennung, Nekrose) zurückliegt.</li>
     </ul>
   </div>
+  <p class="quelle">Mehr dazu: <a href="https://iwgdfguidelines.org/guidelines-2023/">IWGDF Diabetischer Fuß</a> · <a href="https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Tetanus.html">RKI Tetanus</a> · <a href="https://www.dnqp.de/expertenstandards-und-auditinstrumente/">DNQP</a> · <a href="https://register.awmf.org/de/leitlinien/detail/091-001">S3-Leitlinie 091-001</a></p>
 </section>
 
 <section id="time">
@@ -266,7 +276,7 @@ footer .wrap>p{margin:.4em 0 .9em}
   <p class="lead">Vier Fragen für die systematische Beurteilung, vor allem bei chronischen Wunden.</p>
   <div class="raster time">
     <div class="karte"><b>T</b><h3>Tissue</h3><p>Welches Gewebe liegt im Wundgrund? Nekrose (schwarz), Fibrin (gelb), Granulation (rot), Epithel (rosa). Anteile in Prozent schätzen.</p></div>
-    <div class="karte"><b>I</b><h3>Infection</h3><p>Gibt es Zeichen einer Entzündung oder Infektion? Rötung, Wärme, Schwellung, Schmerz, Eiter, Geruch?</p></div>
+    <div class="karte"><b>I</b><h3>Infection</h3><p>Gibt es Zeichen einer Entzündung oder Infektion? Rötung, Wärme, Schwellung, Schmerz, Eiter, Geruch? Bei chronischen Wunden oft nur diskret: Heilungsstillstand, leicht blutende oder schwammige Granulation, neue Taschen, mehr Schmerz.</p></div>
     <div class="karte"><b>M</b><h3>Moisture</h3><p>Ist die Wunde zu trocken oder zu nass? Ziel ist ein feuchtes Milieu ohne Mazeration.</p></div>
     <div class="karte"><b>E</b><h3>Edge</h3><p>Wie sehen Rand und Umgebung aus? Wandert Epithel ein? Gibt es unterminierte oder verhärtete Ränder, Mazeration oder Ekzem?</p></div>
   </div>
@@ -293,21 +303,41 @@ footer .wrap>p{margin:.4em 0 .9em}
     <div class="karte"><h3>Iatrogen</h3><ul><li>OP-Wunden, primär verschlossen oder offen</li><li>Punktions- und Drainagestellen</li><li>Spalthaut-Entnahmestellen</li></ul></div>
     <div class="karte"><h3>Chronisch</h3><p>Wunden, die nach 8 Wochen nicht abgeheilt sind. Unabhängig von der Dauer gelten diese von Anfang an als chronisch:</p><ul><li>Dekubitus</li><li>Ulcus cruris (venös, arteriell, gemischt)</li><li>Diabetisches Fußulkus</li></ul></div>
   </div>
+  <p class="quelle">Mehr dazu: <a href="https://www.icwunden.de/">ICW-Definition</a> · <a href="https://www.dnqp.de/expertenstandards-und-auditinstrumente/">DNQP Expertenstandard</a></p>
 </section>
 
 <section id="doku">
   <h2>Dokumentation</h2>
   <details><summary>Was gehört hinein?</summary><ul>
-    <li>Datum, Lokalisation, Wundart und Ursache, Wunddauer</li>
+    <li>Datum, ärztliche Diagnose bzw. Wundursache, Lokalisation, Wunddauer</li>
     <li>Größe: Länge × Breite (Kopf-Fuß-Achse) × Tiefe in cm, Taschen und Unterminierungen</li>
     <li>Wundgrund mit Anteilen in Prozent (z. B. 70 % Granulation, 30 % Fibrin)</li>
     <li>Exsudat: Menge, Farbe, Konsistenz, Geruch</li>
     <li>Wundrand und -umgebung, Infektionszeichen</li>
     <li>Schmerz (z. B. Skala 0 bis 10), auch beim Verbandwechsel</li>
-    <li>Reinigung, Auflage, Wechselintervall</li>
+    <li>Reinigung, Auflage, Wechselintervall, Erfolg des Exsudatmanagements</li>
+    <li>Begleitende Maßnahmen (Kompression, Druckentlastung) und Grund für einen Therapiewechsel</li>
   </ul></details>
   <details><summary>Wann messen und fotografieren?</summary><p>Bei Aufnahme, bei jeder deutlichen Veränderung und sonst in festen Abständen, bei chronischen Wunden meist wöchentlich. Fotos immer mit Maßstab, gleichem Abstand und Licht. Nur mit dienstlichem Gerät und nach der Datenschutzregelung des Hauses, nie mit dem privaten Handy.</p></details>
-  <details><summary>Woran erkenne ich Fortschritt?</summary><p>Die Wunde wird kleiner und flacher, der Anteil von Granulation und Epithel steigt, Beläge und Exsudat nehmen ab, die Umgebung beruhigt sich. Heilt eine Wunde 2 bis 4 Wochen lang nicht, wird die Therapie überprüft.</p></details>
+  <details><summary>Woran erkenne ich Fortschritt?</summary><p>Die Wunde wird kleiner und flacher, der Anteil von Granulation und Epithel steigt, Beläge und Exsudat nehmen ab, die Umgebung beruhigt sich. Die Wirksamkeit wird spätestens alle 4 Wochen beurteilt. Nach 6 Wochen ohne Heilungstendenz werden andere Ursachen ärztlich abgeklärt.</p></details>
+</section>
+
+<section id="quellen">
+  <h2>Leitlinien und Quellen</h2>
+  <ul class="qliste">
+    <li><a href="https://register.awmf.org/de/leitlinien/detail/091-001">S3-Leitlinie 091-001: Lokaltherapie schwerheilender und/oder chronischer Wunden</a><span>AWMF, Version 2.2 (2023), gültig bis 2028. Gilt für Ulcus cruris und diabetisches Fußulkus.</span></li>
+    <li><a href="https://www.dnqp.de/expertenstandards-und-auditinstrumente/">DNQP-Expertenstandards: Pflege von Menschen mit chronischen Wunden; Dekubitusprophylaxe</a><span>2. Aktualisierung 2025 bzw. 2017</span></li>
+    <li><a href="https://www.icwunden.de/">ICW – Initiative Chronische Wunden e. V., Standards</a><span>Stand 01/2026</span></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29262416/">Kramer et al.: Consensus on Wound Antisepsis, Update 2018</a><span>Skin Pharmacol Physiol 2018;31:28–58</span></li>
+    <li><a href="https://register.awmf.org/de/leitlinien/detail/037-009">S2k-Leitlinie 037-009: Diagnostik und Therapie des Ulcus cruris venosum</a><span>AWMF, Version 4.0 (2024)</span></li>
+    <li><a href="https://register.awmf.org/de/leitlinien/detail/037-005">S2k-Leitlinie 037-005: Kompressionstherapie der Extremitäten</a><span>AWMF</span></li>
+    <li><a href="https://www.internationalguideline.com/">EPUAP/NPIAP/PPPIA: International Pressure Injury Guideline</a><span>4. Auflage (2025)</span></li>
+    <li><a href="https://iwgdfguidelines.org/guidelines-2023/">IWGDF Guidelines: Diabetisches Fußsyndrom</a><span>2023</span></li>
+    <li><a href="https://woundsinternational.com/wp-content/uploads/2025/05/ISTAP25_CD_Skin-tears_WINT_web.pdf">ISTAP Best Practice Recommendations: Skin Tears</a><span>2025, PDF</span></li>
+    <li><a href="https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Tetanus.html">RKI-Ratgeber Tetanus: Immunprophylaxe im Verletzungsfall</a><span>STIKO-Empfehlung</span></li>
+    <li><a href="https://www.bfarm.de/SharedDocs/Risikoinformationen/Pharmakovigilanz/DE/RHB/2011/rhb-octenisept.html">BfArM: Rote-Hand-Brief Octenisept</a> · <a href="https://www.akdae.de/arzneimittelsicherheit/bekanntgaben/newsdetail/schwere-gewebeschadigungen-nach-spulung-tiefer-wunden-mit-octeniseptr-aus-der-uaw-datenbank">AkdÄ-Bekanntgabe 2017</a><span>Gewebeschäden nach Spülung tiefer Wunden</span></li>
+  </ul>
+  <p class="hinweis">Stand der Inhalte: Dezember 2026.</p>
 </section>
 
 </main>
@@ -315,7 +345,6 @@ footer .wrap>p{margin:.4em 0 .9em}
 <footer>
   <div class="wrap">
     <p><b>Hinweis:</b> Diese Seite ist eine Gedächtnisstütze für Pflegefachkräfte. Sie ersetzt weder ärztliche Anordnung noch die hausinternen Standards, den Hygieneplan und die Produktliste des Hauses. Diese haben immer Vorrang.</p>
-    <p><b>Grundlagen:</b> DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden“; S3-Leitlinie „Lokaltherapie schwerheilender und/oder chronischer Wunden“ (AWMF 091-001); Empfehlungen der Initiative Chronische Wunden (ICW); Konsensusempfehlung zur Wundantiseptik.</p>
     <p class="credits"><b>Bildnachweis</b> (Wikimedia Commons): Fingerwunde Tag 2, 8 und 28: Sintegrity, CC BY-SA 4.0. Granulationsgewebe: Linuxfox00, gemeinfrei. Schürfwunde und abheilende Wunde: Jpbarrass, gemeinfrei. Dekubitus mit Nekrose: AfroBrazilian, CC BY-SA 4.0. Dekubitus mit Belag: Ibrahim Husain Meraj, CC BY-SA 4.0. Ulcus cruris: Robodoc, CC BY-SA 3.0. Hydrokolloid und Schaumverband: Enter, CC BY-SA 4.0. Alginat, Hydrofaser und Hydrogel: Korrupt, CC BY-SA 4.0. Zugeschnitten und verkleinert. Lizenzen: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC BY-SA 3.0</a>.</p>
   </div>
 </footer>
