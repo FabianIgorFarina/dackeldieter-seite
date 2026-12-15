@@ -1,174 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Expeditionstagebuch</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 2 28h28z' fill='%23b5482f'/%3E%3Cpath d='M16 14 9 28h14z' fill='%23f3ead7'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<title>Wundmanagement – Grundlagen im Überblick</title>
 <style>
-@font-face{font-family:Hand;src:url(fonts/Caveat.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Titel;src:url(fonts/Fraunces.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Tippe;src:url(fonts/Special-Elite.woff2) format("woff2");font-display:swap}
-:root{--papier:#f3ead7;--tinte:#2f2a22;--rot:#b5482f;--wald:#3f5b45;--linie:#c9b894}
-*{box-sizing:border-box;margin:0}
-body{background:var(--papier) url(img/hoehenlinien.svg);color:var(--tinte);font:18px/1.6 Titel,Georgia,serif;padding:24px 18px 48px;overflow-x:hidden}
-main{max-width:640px;margin:0 auto}
-section{margin:56px 0}
-h1{font:500 clamp(2.4rem,11vw,4rem)/1.05 Titel,serif}
-h1 span{color:var(--rot);font-family:Hand,cursive;font-size:1.35em}
-h2{font:500 1.8rem Titel,serif;border-bottom:2px dashed var(--linie);padding-bottom:6px;margin-bottom:20px}
-.schreibmaschine,.notiz,.stand,table,button,input,footer{font-family:Tippe,"Courier New",monospace}
-.kopf{position:relative;padding-bottom:28px}
-.stempel{position:absolute;right:0;bottom:-18px;width:112px;height:112px;border:4px double var(--rot);border-radius:50%;color:var(--rot);display:grid;place-content:center;text-align:center;font:15px/1.25 Tippe,monospace;text-transform:uppercase;transform:rotate(-14deg);opacity:.85;animation:stempeln .5s .6s both}
-@keyframes stempeln{from{opacity:0;transform:rotate(-14deg) scale(2.4)}}
-.polaroid{background:#fffdf8;padding:10px 10px 6px;box-shadow:0 6px 18px #0003;position:relative;transition:transform .3s}
-.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);background:#d9c48fb0}
-.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.polaroid figcaption{font:600 1.5rem/1.3 Hand,cursive;text-align:center;padding-top:4px}
-.gross{margin:32px 4px}
-.r1{transform:rotate(-2deg)}.r2{transform:rotate(1.8deg)}.r3{transform:rotate(-1deg)}
-.polaroid:hover,.polaroid:active{transform:rotate(0) scale(1.03);z-index:2}
-.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 26px}
-.brief{background:#fbf6e9 repeating-linear-gradient(transparent 0 33px,#9db4c455 33px 34px);padding:20px 24px;font:600 1.6rem/34px Hand,cursive;box-shadow:0 4px 14px #0002}
-.brief p+p{margin-top:34px}
-.brief .gruss{text-align:right;font-size:2rem}
-mark{background:linear-gradient(transparent 55%,#f2c94c88 55%);color:inherit}
-.stand b{font-size:2rem;color:var(--rot)}
-.karte{margin-top:12px;border:2px solid var(--linie);background:#ece5cc;box-shadow:inset 0 0 40px #8a744833}
-.karte svg{display:block;width:100%;height:auto;font-family:Tippe,monospace}
-.logbuch{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:left}
-th:last-child,td:last-child{text-align:right;white-space:nowrap}
-tr.leer td{opacity:.45}
-.notiz{font-size:.85rem;text-align:center}
-footer{font-size:.7rem;opacity:.7;margin-top:64px}
-a{color:inherit}
-#tor{max-width:400px;margin:12vh auto;background:#fffdf8;padding:32px 24px;text-align:center;box-shadow:0 8px 30px #0003;transform:rotate(-1deg)}
-#tor svg{width:90px}
-#tor label{display:block;font:600 2rem/1.2 Hand,cursive;margin:14px 0}
-#tor input{width:100%;font-size:1.05rem;padding:12px;border:2px solid var(--linie);background:var(--papier);text-align:center}
-#tor button{margin-top:12px;width:100%;padding:12px;font-size:1rem;background:var(--wald);color:#fff;border:0;cursor:pointer}
-#meldung{min-height:1.6em;color:var(--rot);font:600 1.3rem Hand,cursive;margin-top:8px}
-.wackel{animation:wackel .4s}
-@keyframes wackel{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f7f5f1;--ink:#26302f;--mute:#5d6b69;--teal:#1f6f6b;--teal2:#d9ece9;--rot:#b4402f;--rot2:#f6dfd9;--gelb:#a9741a;--gelb2:#f6ead0;--gruen:#3d7a3a;--gruen2:#e0eedc;--karte:#fff;--linie:#e2ddd4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--teal)}
+header{background:linear-gradient(135deg,#17504d,#1f6f6b);color:#fff;padding:3.5rem 1.2rem 3rem}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.2rem}
+header .wrap{padding:0}
+header h1{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:.3em}
+header p{max-width:38rem;font-size:1.1rem;opacity:.92;margin:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(247,245,241,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:.2rem;overflow-x:auto;padding-top:.4rem;padding-bottom:.4rem}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:.4rem .8rem;border-radius:2rem;font-size:.95rem}
+nav a:hover{background:var(--teal2)}
+section{padding:3rem 0 1rem}
+h2{font-size:1.9rem;color:var(--teal)}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:.9rem;padding:1.1rem 1.2rem}
+.karte h3{font-size:1.15rem;margin-bottom:.3em}
+.karte p,.karte ul{margin:.2em 0;color:var(--mute);font-size:.98rem}
+.karte ul{padding-left:1.1rem}
+.phasen{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;counter-reset:p}
+.phase{border-radius:.9rem;padding:1.1rem 1.2rem;position:relative}
+.phase::before{counter-increment:p;content:counter(p);position:absolute;top:-.7rem;left:1rem;background:#fff;border:2px solid currentColor;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.phase h3{margin-top:.3rem;font-size:1.15rem}
+.phase .z{font-size:.85rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.4rem}
+.phase p{margin:.3em 0;color:var(--ink);font-size:.97rem}
+.p1{background:var(--rot2);color:var(--rot)}
+.p2{background:var(--gelb2);color:var(--gelb)}
+.p3{background:var(--gruen2);color:var(--gruen)}
+.zeit{display:flex;height:.7rem;border-radius:1rem;overflow:hidden;margin:1.2rem 0 .3rem}
+.zeit i{display:block}
+.zeit i:nth-child(1){flex:1;background:var(--rot)}
+.zeit i:nth-child(2){flex:2;background:#d4a63f}
+.zeit i:nth-child(3){flex:4;background:var(--gruen)}
+.hinweis{font-size:.85rem;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--karte);border:1px solid var(--linie);border-radius:.9rem;overflow:hidden;font-size:.96rem}
+th,td{padding:.7rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--linie)}
+th{background:var(--teal2);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tabwrap{overflow-x:auto}
+.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.time .karte b{display:block;font-family:Fraunces,Georgia,serif;font-size:2.4rem;color:var(--teal);line-height:1}
+.warn{background:var(--rot2);border-left:5px solid var(--rot);border-radius:.6rem;padding:1rem 1.2rem}
+.warn h3{color:var(--rot);font-size:1.15rem}
+.warn ul{margin:.3em 0;padding-left:1.2rem}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:0}
+.schritte li{counter-increment:s;background:var(--karte);border:1px solid var(--linie);border-radius:.9rem;padding:.9rem 1.1rem .9rem 3.4rem;margin-bottom:.7rem;position:relative}
+.schritte li::before{content:counter(s);position:absolute;left:1rem;top:.8rem;width:1.7rem;height:1.7rem;background:var(--teal);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+details{background:var(--karte);border:1px solid var(--linie);border-radius:.9rem;padding:.2rem 1.1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:600;padding:.7rem 0}
+details p{margin:.2em 0 .9em;color:var(--mute)}
+footer{margin-top:3rem;padding:2rem 0 3rem;border-top:1px solid var(--linie);color:var(--mute);font-size:.9rem}
+@media print{nav{display:none}header{background:none;color:#000;padding:1rem 0}details{break-inside:avoid}}
 </style>
 </head>
 <body>
-<form id="tor">
-  <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 5 8 65h84z" fill="#b5482f"/><path d="M50 28 32 65h36z" fill="#2f2a22"/><path d="M2 66h96" stroke="#3f5b45" stroke-width="4"/></svg>
-  <label for="wort">Wo wohnen deine Eltern?</label>
-  <input id="wort" autocomplete="off" autocapitalize="off" placeholder="Straße und Hausnummer" required>
-  <button>Tagebuch öffnen</button>
-  <p id="meldung" role="alert"></p>
-</form>
-<main id="buch" hidden></main>
-<script>
-const PAKET = {"salt": "uwJbuGW5YtJPS8Zy0tHBAg==", "iv": "nU99AeneG7iQw2Pa", "runden": 600000, "daten": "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"};
-const $ = id => document.getElementById(id);
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const norm = s => s.toLowerCase().replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"").replace(/strasse/g,"str");
+<header>
+  <div class="wrap">
+    <h1>Wundmanagement</h1>
+    <p>Wundarten, Heilungsphasen, Wundauflagen und Warnzeichen auf einen Blick. Eine Lernhilfe, kein Ersatz für ärztlichen Rat.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#arten">Wundarten</a><a href="#heilung">Heilung</a><a href="#time">TIME</a><a href="#auflagen">Auflagen</a><a href="#erste-hilfe">Erste Hilfe</a><a href="#arzt">Wann zum Arzt?</a><a href="#doku">Dokumentation</a>
+</div></nav>
 
-async function oeffnen(wort){
-  const roh = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(wort)), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(PAKET.salt),iterations:PAKET.runden}, roh, {name:"AES-GCM",length:256}, false, ["decrypt"]);
-  const klar = await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(PAKET.iv)}, key, b64(PAKET.daten));
-  return JSON.parse(new TextDecoder().decode(klar));
-}
+<main class="wrap">
 
-$("tor").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("meldung").textContent = "Karte wird entfaltet …";
-  let d;
-  try { d = await oeffnen($("wort").value); }
-  catch {
-    $("meldung").textContent = "Hm, falsch abgebogen. Versuch's nochmal.";
-    const t = $("tor"); t.classList.remove("wackel"); void t.offsetWidth; t.classList.add("wackel");
-    return;
-  }
-  $("tor").hidden = true;
-  $("buch").innerHTML = d.html; $("buch").hidden = false;
-  scrollTo(0,0);
-  zeigen(d.sparbuch);
-});
+<section id="arten">
+  <h2>Wundarten</h2>
+  <div class="karten">
+    <div class="karte"><h3>Mechanisch</h3><p>Entstehen durch äußere Gewalt.</p><ul><li>Schnitt- und Risswunde</li><li>Schürfwunde</li><li>Platz- und Quetschwunde</li><li>Stich-, Biss- und Schusswunde</li></ul></div>
+    <div class="karte"><h3>Thermisch / chemisch</h3><p>Durch Hitze, Kälte, Strahlung oder Chemikalien.</p><ul><li>Verbrennung und Verbrühung</li><li>Erfrierung</li><li>Verätzung</li></ul></div>
+    <div class="karte"><h3>Chronisch</h3><p>Heilen auch nach etwa acht Wochen nicht ab. Es liegt fast immer eine Grunderkrankung vor.</p><ul><li>Venöses Ulcus cruris</li><li>Dekubitus</li><li>Diabetisches Fußsyndrom</li></ul></div>
+    <div class="karte"><h3>Operativ</h3><p>Geplant gesetzt, meist steril und sauber verschlossen.</p><ul><li>Primär genähte OP-Wunde</li><li>Offen belassene Wunde mit Sekundärheilung</li></ul></div>
+  </div>
+</section>
 
-function zeigen({ziel, eintraege}){
-  const euro = n => Math.round(n).toLocaleString("de-DE") + " €";
-  const summe = eintraege.reduce((s,e) => s + e.betrag, 0);
-  const anteil = Math.min(summe / ziel, 1);
-  $("ziel").textContent = euro(ziel);
-  $("rest").textContent = anteil < 1 ? "noch " + euro(ziel - summe) : "geschafft!";
-  for (const e of eintraege) {
-    const tr = $("log").insertRow();
-    for (const t of [e.datum.split("-").reverse().join("."), e.anlass, e.von, "+ " + euro(e.betrag)]) tr.insertCell().textContent = t;
-  }
-  const leer = $("log").insertRow(); leer.className = "leer";
-  for (const t of ["??.??.", "nächster Geburtstag", "du?", "…"]) leer.insertCell().textContent = t;
-  route(ziel, anteil, summe, euro);
-}
+<section id="heilung">
+  <h2>Die drei Phasen der Wundheilung</h2>
+  <div class="zeit" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="hinweis">Die Zeiträume sind Richtwerte. Sie überlappen sich und hängen von Wunde, Alter und Begleiterkrankungen ab.</p>
+  <div class="phasen" style="margin-top:1.6rem">
+    <div class="phase p1"><div class="z">Tag 1 bis 3</div><h3>Exsudative Phase</h3><p>Blutstillung, Entzündung, Reinigung. Rötung, Wärme, Schwellung und Schmerz sind hier normal. Abwehrzellen räumen Keime und totes Gewebe ab.</p></div>
+    <div class="phase p2"><div class="z">Tag 4 bis 10</div><h3>Proliferative Phase</h3><p>Neues Gewebe baut sich auf (Granulation). Gesundes Granulationsgewebe ist hellrot, feucht und gekörnt. Die Wunde zieht sich zusammen.</p></div>
+    <div class="phase p3"><div class="z">ab Tag 10, über Wochen</div><h3>Regenerative Phase</h3><p>Epithel wächst von den Rändern über die Wunde. Das Narbengewebe reift und gewinnt an Festigkeit, bleibt aber schwächer als gesunde Haut.</p></div>
+  </div>
+  <div class="karten" style="margin-top:1.2rem">
+    <div class="karte"><h3>Primäre Heilung</h3><p>Glatte, saubere Wundränder liegen aneinander (Naht, Klammer, Kleber). Es bleibt eine feine Narbe.</p></div>
+    <div class="karte"><h3>Sekundäre Heilung</h3><p>Die Wunde ist klaffend, mit Gewebeverlust oder infiziert. Sie füllt sich von innen mit Granulationsgewebe. Das dauert länger und hinterlässt mehr Narbe.</p></div>
+  </div>
+</section>
 
-function route(ziel, anteil, summe, euro){
-  const svg = $("route"), NS = "http://www.w3.org/2000/svg";
-  const neu = (tag, attr, text, in_ = svg) => {
-    const el = document.createElementNS(NS, tag);
-    for (const k in attr) el.setAttribute(k, attr[k]);
-    if (text) el.textContent = text;
-    return in_.appendChild(el);
-  };
-  // Landschaft: See, Berg und ein paar Tannen
-  neu("path",{d:"M250 470q60-28 100 6t-20 62q-70 22-98-14t18-54z",fill:"#a9c6c9"});
-  neu("path",{d:"M40 190 150 55l45 55 30-30 100 115z",fill:"#cfc4a3"});
-  neu("path",{d:"M150 55l-24 30 17-7 9 12 12-10 12 6z",fill:"#fffdf8"});
-  for (const [x,y] of [[40,520],[62,505],[84,530],[300,380],[322,396],[30,300],[52,318],[330,250],[150,430],[172,446],[205,250]])
-    neu("path",{d:`M${x} ${y-24}l-11 24h22z`,fill:"#3f5b45",opacity:.75});
-  const d = "M70 565C200 560 330 540 290 460S60 450 70 370S310 340 290 270S110 250 120 190S170 135 215 112";
-  neu("path",{d,fill:"none",stroke:"#8a7448","stroke-width":5,"stroke-dasharray":"3 9","stroke-linecap":"round"});
-  const weg = neu("path",{d,fill:"none",stroke:"#b5482f","stroke-width":6,"stroke-linecap":"round"});
-  const L = weg.getTotalLength();
-  const etappen = [[0,"Basislager"],[.25,"Aussichtsbank"],[.5,"Halbzeit-Hütte"],[.75,"Gipfel in Sicht"]];
-  for (const [t,name] of etappen) {
-    const p = weg.getPointAtLength(t*L), links = p.x > 180;
-    neu("circle",{cx:p.x,cy:p.y,r:7,fill:"#f3ead7",stroke:"#2f2a22","stroke-width":2.5});
-    const a = {x:p.x + (links?-14:14), "text-anchor": links?"end":"start", fill:"#2f2a22", stroke:"#ece5cc", "stroke-width":4, "paint-order":"stroke"};
-    neu("text",{...a,y:p.y+19,"font-size":13},name);
-    neu("text",{...a,y:p.y+33,"font-size":11},euro(t*ziel));
-  }
-  // Ziel: Auto mit aufgeklapptem Dachzelt
-  const z = neu("g",{transform:"translate(215 62)"});
-  neu("path",{d:"M0 48v-14l12-2 10-15h40l12 16 14 3v12z",fill:"#3f5b45"},null,z);
-  for (const x of [20,68]) neu("circle",{cx:x,cy:48,r:8,fill:"#2f2a22",stroke:"#ece5cc","stroke-width":2},null,z);
-  neu("path",{d:"M20 14V0h46v14z",fill:"#b5482f"},null,z);
-  neu("path",{d:"M36 12l7-9 7 9z",fill:"#f2c94c"},null,z);
-  neu("path",{d:"M16-6h54v7H16zM16 12h54v5H16z",fill:"#fffdf8",stroke:"#2f2a22","stroke-width":1.5},null,z);
-  neu("text",{x:260,y:134,"text-anchor":"middle","font-size":13,fill:"#2f2a22",stroke:"#ece5cc","stroke-width":4,"paint-order":"stroke"},"Dachzelt · " + euro(ziel));
-  // Wir: eine Stecknadel, die den Weg hochläuft
-  const nadel = neu("g",{});
-  neu("path",{d:"M0 0C-4-12-15-18-15-29a15 15 0 1 1 30 0C15-18 4-12 0 0z",fill:"#b5482f",stroke:"#fffdf8","stroke-width":2.5},null,nadel);
-  neu("text",{x:0,y:-24,"text-anchor":"middle","font-size":15,fill:"#fff"},"♥",nadel);
-  neu("text",{x:20,y:-26,"font-size":14,fill:"#b5482f",stroke:"#ece5cc","stroke-width":4,"paint-order":"stroke"},"wir sind hier",nadel);
-  const setzen = f => {
-    const p = weg.getPointAtLength(f*anteil*L);
-    nadel.setAttribute("transform",`translate(${p.x} ${p.y})`);
-    weg.style.strokeDasharray = `${Math.max(f*anteil*L,.1)} ${L}`;
-    $("stand").textContent = euro(f*summe);
-  };
-  setzen(0);
-  const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  new IntersectionObserver((es, o) => {
-    if (!es[0].isIntersecting) return;
-    o.disconnect();
-    let start;
-    const schritt = t => {
-      start ??= t;
-      const f = ruhig ? 1 : Math.min((t-start)/2600, 1);
-      setzen(1 - Math.pow(1-f, 3));
-      if (f < 1) requestAnimationFrame(schritt);
-    };
-    requestAnimationFrame(schritt);
-  }, {threshold:.45}).observe(svg);
-}
-</script>
+<section id="time">
+  <h2>Beurteilen nach dem TIME-Schema</h2>
+  <p>Vier Fragen helfen bei der systematischen Beurteilung, vor allem bei chronischen Wunden.</p>
+  <div class="time">
+    <div class="karte"><b>T</b><h3>Tissue</h3><p>Welches Gewebe liegt im Wundgrund? Nekrose (schwarz), Belag (gelb), Granulation (rot) oder Epithel (rosa)? Nekrosen und Beläge müssen meist abgetragen werden (Débridement).</p></div>
+    <div class="karte"><b>I</b><h3>Infection / Inflammation</h3><p>Gibt es Zeichen einer Infektion? Starke Schmerzen, Geruch, Eiter, sich ausbreitende Rötung, Überwärmung?</p></div>
+    <div class="karte"><b>M</b><h3>Moisture</h3><p>Zu trocken oder zu feucht? Ziel ist ein feuchtes Wundmilieu ohne Mazeration der Umgebung.</p></div>
+    <div class="karte"><b>E</b><h3>Edge</h3><p>Wie sehen Rand und Umgebung aus? Wandert das Epithel? Unterminierte oder verhärtete Ränder, Mazeration, Ekzem?</p></div>
+  </div>
+</section>
+
+<section id="auflagen">
+  <h2>Wundauflagen im Überblick</h2>
+  <p>Moderne Wundversorgung setzt auf <b>feuchte Wundbehandlung</b>. Die Wunde soll weder austrocknen noch aufweichen.</p>
+  <div class="tabwrap"><table>
+    <thead><tr><th>Auflage</th><th>Geeignet bei</th><th>Hinweis</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pflaster / Wundschnellverband</b></td><td>kleine, saubere Wunden</td><td>regelmäßig wechseln, bei Nässe sofort</td></tr>
+      <tr><td><b>Nicht haftende Wundauflage (Silikon-Kontaktschicht)</b></td><td>empfindliche Wunden, Verbrennungen, Transplantate</td><td>löst sich schmerzarm, braucht eine Sekundärabdeckung</td></tr>
+      <tr><td><b>Hydrokolloid</b></td><td>gering bis mäßig nässende, saubere Wunden</td><td>bildet ein Gel, kann riechen. Das ist kein Infektionszeichen.</td></tr>
+      <tr><td><b>Schaumverband</b></td><td>mäßig bis stark nässende Wunden</td><td>saugt gut, polstert, kann länger liegen</td></tr>
+      <tr><td><b>Alginat / Hydrofaser</b></td><td>stark nässende, auch tiefe Wunden</td><td>füllt Höhlen, nicht bei trockenen Wunden</td></tr>
+      <tr><td><b>Hydrogel</b></td><td>trockene Beläge und Nekrosen</td><td>befeuchtet und löst ab, Wundumgebung schützen</td></tr>
+      <tr><td><b>Antiseptische Auflagen (z. B. Silber, PHMB)</b></td><td>infektionsgefährdete oder kritisch kolonisierte Wunden</td><td>zeitlich begrenzt, nach ärztlicher Anordnung</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hinweis">Die Auswahl richtet sich nach Wundphase, Exsudatmenge und Infektionsstatus. Im Pflege- und Praxisalltag gelten die Vorgaben des Betriebs und der Hersteller.</p>
+</section>
+
+<section id="erste-hilfe">
+  <h2>Erste Hilfe bei kleinen Wunden</h2>
+  <ol class="schritte">
+    <li><b>Hände waschen</b> oder Einmalhandschuhe anziehen.</li>
+    <li><b>Blutung stillen:</b> sauberes Tuch aufdrücken, Gliedmaße hochhalten. Bei starker Blutung Druckverband und Notruf 112.</li>
+    <li><b>Wunde spülen</b> mit sauberem Leitungswasser oder steriler Spüllösung. Fremdkörper nicht herauspulen.</li>
+    <li><b>Abdecken</b> mit steriler Kompresse oder Pflaster.</li>
+    <li><b>Tetanus-Impfschutz prüfen.</b> Die Auffrischung wird alle zehn Jahre empfohlen, bei verschmutzten Wunden früher.</li>
+    <li><b>Beobachten:</b> Entwickelt die Wunde Infektionszeichen, ärztlich abklären lassen.</li>
+  </ol>
+</section>
+
+<section id="arzt">
+  <h2>Wann zum Arzt?</h2>
+  <div class="warn">
+    <h3>Zeitnah ärztlich abklären lassen bei</h3>
+    <ul>
+      <li>klaffenden oder tiefen Wunden (Nähen am besten innerhalb weniger Stunden)</li>
+      <li>Biss- und Stichwunden, Fremdkörpern in der Wunde</li>
+      <li>starker oder nicht stillbarer Blutung</li>
+      <li>Wunden im Gesicht, an Gelenken, Händen oder Genitalien</li>
+      <li>Infektionszeichen: zunehmende Schmerzen, Eiter, Geruch, sich ausbreitende Rötung, roter Streifen, Fieber</li>
+      <li>Wunden bei Diabetes, Durchblutungsstörungen oder Immunschwäche</li>
+      <li>fehlendem Impfschutz gegen Tetanus</li>
+      <li>Wunden, die nach etwa vier Wochen kaum besser aussehen</li>
+    </ul>
+  </div>
+</section>
+
+<section id="doku">
+  <h2>Wunddokumentation</h2>
+  <p>Eine gute Dokumentation macht den Verlauf nachvollziehbar und hilft bei der Therapieentscheidung.</p>
+  <details><summary>Was gehört hinein?</summary><p>Datum und Uhrzeit, Lokalisation, Wundart und Ursache, Größe (Länge × Breite × Tiefe in cm), Wundgrund, Exsudat (Menge, Farbe, Geruch), Wundrand und Umgebung, Schmerz (Skala 0 bis 10), Infektionszeichen, verwendete Auflage und Intervall des Verbandwechsels.</p></details>
+  <details><summary>Wie oft messen und fotografieren?</summary><p>Bei chronischen Wunden meist wöchentlich, immer mit gleichem Abstand und Maßstab, in gleicher Beleuchtung. Fotos nur mit Einwilligung und ohne erkennbare Personen speichern.</p></details>
+  <details><summary>Woran erkenne ich Fortschritt?</summary><p>Die Wunde wird kleiner und flacher, der Anteil von Granulation und Epithel steigt, Beläge und Exsudat nehmen ab, die Umgebung beruhigt sich. Stagnation über zwei bis vier Wochen ist ein Grund, die Therapie zu überprüfen.</p></details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Hinweis:</b> Diese Seite bietet allgemeine Informationen zu Lernzwecken. Sie ersetzt keine Diagnose und keine Behandlung durch medizinisches Fachpersonal. Bei Unsicherheit oder Verschlechterung bitte ärztlichen Rat einholen, im Notfall 112.</p>
+  </div>
+</footer>
 </body>
 </html>
